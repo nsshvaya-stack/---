@@ -1,0 +1,21 @@
+# Каталог и файлы Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Артефакты сборки
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+
+# Временные файлы
+*.tmp
+*.temp
+~$*
+
+# Файл данных приложения (создается при первом запуске)
+pool_data.json
