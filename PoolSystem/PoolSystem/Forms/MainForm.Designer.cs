@@ -28,6 +28,8 @@ namespace PoolSystem.Forms
         private System.Windows.Forms.ToolStripMenuItem mnuFileOpen;
         private System.Windows.Forms.ToolStripMenuItem mnuFileSave;
         private System.Windows.Forms.ToolStripMenuItem mnuFileDelete;
+        private System.Windows.Forms.ToolStripMenuItem mnuFileBackup;
+        private System.Windows.Forms.ToolStripMenuItem mnuFileRestore;
         private System.Windows.Forms.ToolStripSeparator mnuFileSeparator;
         private System.Windows.Forms.ToolStripMenuItem mnuFileSwitchUser;
         private System.Windows.Forms.ToolStripMenuItem mnuFileExit;
@@ -37,8 +39,11 @@ namespace PoolSystem.Forms
         private System.Windows.Forms.ToolStripMenuItem mnuOperations;
         private System.Windows.Forms.ToolStripMenuItem mnuSales;
         private System.Windows.Forms.ToolStripMenuItem mnuExpenses;
+        private System.Windows.Forms.ToolStripMenuItem mnuSubscriptions;
+        private System.Windows.Forms.ToolStripMenuItem mnuSchedule;
         private System.Windows.Forms.ToolStripMenuItem mnuReports;
         private System.Windows.Forms.ToolStripMenuItem mnuEconomic;
+        private System.Windows.Forms.ToolStripMenuItem mnuStatistics;
         private System.Windows.Forms.ToolStripMenuItem mnuHelp;
         private System.Windows.Forms.ToolStripMenuItem mnuAbout;
         private System.Windows.Forms.Panel pnlHeader;
@@ -50,6 +55,9 @@ namespace PoolSystem.Forms
         private System.Windows.Forms.Button btnSales;
         private System.Windows.Forms.Button btnExpenses;
         private System.Windows.Forms.Button btnReports;
+        private System.Windows.Forms.Button btnSubscriptions;
+        private System.Windows.Forms.Button btnSchedule;
+        private System.Windows.Forms.Button btnStatistics;
         private System.Windows.Forms.StatusStrip statusStrip1;
         private System.Windows.Forms.ToolStripStatusLabel lblStatus;
         private System.Windows.Forms.ToolStripStatusLabel lblRoleInfo;
@@ -63,6 +71,8 @@ namespace PoolSystem.Forms
             this.mnuFileOpen = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuFileSave = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuFileDelete = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuFileBackup = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuFileRestore = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuFileSeparator = new System.Windows.Forms.ToolStripSeparator();
             this.mnuFileSwitchUser = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuFileExit = new System.Windows.Forms.ToolStripMenuItem();
@@ -72,8 +82,11 @@ namespace PoolSystem.Forms
             this.mnuOperations = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuSales = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuExpenses = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuSubscriptions = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuSchedule = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuReports = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuEconomic = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuStatistics = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuHelp = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuAbout = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlHeader = new System.Windows.Forms.Panel();
@@ -85,6 +98,9 @@ namespace PoolSystem.Forms
             this.btnSales = new System.Windows.Forms.Button();
             this.btnExpenses = new System.Windows.Forms.Button();
             this.btnReports = new System.Windows.Forms.Button();
+            this.btnSubscriptions = new System.Windows.Forms.Button();
+            this.btnSchedule = new System.Windows.Forms.Button();
+            this.btnStatistics = new System.Windows.Forms.Button();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.lblStatus = new System.Windows.Forms.ToolStripStatusLabel();
             this.lblRoleInfo = new System.Windows.Forms.ToolStripStatusLabel();
@@ -116,6 +132,8 @@ namespace PoolSystem.Forms
             this.mnuFileOpen,
             this.mnuFileSave,
             this.mnuFileDelete,
+            this.mnuFileBackup,
+            this.mnuFileRestore,
             this.mnuFileSeparator,
             this.mnuFileSwitchUser,
             this.mnuFileExit});
@@ -151,6 +169,20 @@ namespace PoolSystem.Forms
             this.mnuFileDelete.Size = new System.Drawing.Size(224, 22);
             this.mnuFileDelete.Text = "Удалить файл данных...";
             this.mnuFileDelete.Click += new System.EventHandler(this.mnuFileDelete_Click);
+            // 
+            // mnuFileBackup
+            // 
+            this.mnuFileBackup.Name = "mnuFileBackup";
+            this.mnuFileBackup.Size = new System.Drawing.Size(224, 22);
+            this.mnuFileBackup.Text = "Создать резервную копию...";
+            this.mnuFileBackup.Click += new System.EventHandler(this.mnuFileBackup_Click);
+            // 
+            // mnuFileRestore
+            // 
+            this.mnuFileRestore.Name = "mnuFileRestore";
+            this.mnuFileRestore.Size = new System.Drawing.Size(224, 22);
+            this.mnuFileRestore.Text = "Восстановить из копии...";
+            this.mnuFileRestore.Click += new System.EventHandler(this.mnuFileRestore_Click);
             // 
             // mnuFileSeparator
             // 
@@ -198,7 +230,9 @@ namespace PoolSystem.Forms
             // 
             this.mnuOperations.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuSales,
-            this.mnuExpenses});
+            this.mnuExpenses,
+            this.mnuSubscriptions,
+            this.mnuSchedule});
             this.mnuOperations.Name = "mnuOperations";
             this.mnuOperations.Size = new System.Drawing.Size(81, 20);
             this.mnuOperations.Text = "Операции";
@@ -217,10 +251,25 @@ namespace PoolSystem.Forms
             this.mnuExpenses.Text = "Расходы...";
             this.mnuExpenses.Click += new System.EventHandler(this.mnuExpenses_Click);
             // 
+            // mnuSubscriptions
+            // 
+            this.mnuSubscriptions.Name = "mnuSubscriptions";
+            this.mnuSubscriptions.Size = new System.Drawing.Size(135, 22);
+            this.mnuSubscriptions.Text = "Абонементы...";
+            this.mnuSubscriptions.Click += new System.EventHandler(this.mnuSubscriptions_Click);
+            // 
+            // mnuSchedule
+            // 
+            this.mnuSchedule.Name = "mnuSchedule";
+            this.mnuSchedule.Size = new System.Drawing.Size(135, 22);
+            this.mnuSchedule.Text = "Расписание секций...";
+            this.mnuSchedule.Click += new System.EventHandler(this.mnuSchedule_Click);
+            // 
             // mnuReports
             // 
             this.mnuReports.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.mnuEconomic});
+            this.mnuEconomic,
+            this.mnuStatistics});
             this.mnuReports.Name = "mnuReports";
             this.mnuReports.Size = new System.Drawing.Size(58, 20);
             this.mnuReports.Text = "Отчёты";
@@ -231,6 +280,13 @@ namespace PoolSystem.Forms
             this.mnuEconomic.Size = new System.Drawing.Size(245, 22);
             this.mnuEconomic.Text = "Экономические показатели...";
             this.mnuEconomic.Click += new System.EventHandler(this.mnuEconomic_Click);
+            // 
+            // mnuStatistics
+            // 
+            this.mnuStatistics.Name = "mnuStatistics";
+            this.mnuStatistics.Size = new System.Drawing.Size(245, 22);
+            this.mnuStatistics.Text = "Статистика и диаграммы...";
+            this.mnuStatistics.Click += new System.EventHandler(this.mnuStatistics_Click);
             // 
             // mnuHelp
             // 
@@ -288,6 +344,9 @@ namespace PoolSystem.Forms
             this.flowMain.Controls.Add(this.btnSales);
             this.flowMain.Controls.Add(this.btnExpenses);
             this.flowMain.Controls.Add(this.btnReports);
+            this.flowMain.Controls.Add(this.btnSubscriptions);
+            this.flowMain.Controls.Add(this.btnSchedule);
+            this.flowMain.Controls.Add(this.btnStatistics);
             this.flowMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flowMain.Location = new System.Drawing.Point(0, 116);
             this.flowMain.Name = "flowMain";
@@ -384,6 +443,57 @@ namespace PoolSystem.Forms
             this.btnReports.Text = "Экономические\r\nпоказатели";
             this.btnReports.UseVisualStyleBackColor = false;
             this.btnReports.Click += new System.EventHandler(this.btnReports_Click);
+            // 
+            // btnSubscriptions
+            // 
+            this.btnSubscriptions.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            this.btnSubscriptions.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSubscriptions.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(201, 211, 228);
+            this.btnSubscriptions.FlatAppearance.BorderSize = 1;
+            this.btnSubscriptions.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSubscriptions.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
+            this.btnSubscriptions.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnSubscriptions.Margin = new System.Windows.Forms.Padding(24, 0, 12, 12);
+            this.btnSubscriptions.Name = "btnSubscriptions";
+            this.btnSubscriptions.Size = new System.Drawing.Size(216, 88);
+            this.btnSubscriptions.TabIndex = 5;
+            this.btnSubscriptions.Text = "Абонементы\r\nкарточки и посещения";
+            this.btnSubscriptions.UseVisualStyleBackColor = false;
+            this.btnSubscriptions.Click += new System.EventHandler(this.btnSubscriptions_Click);
+            // 
+            // btnSchedule
+            // 
+            this.btnSchedule.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            this.btnSchedule.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSchedule.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(201, 211, 228);
+            this.btnSchedule.FlatAppearance.BorderSize = 1;
+            this.btnSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSchedule.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
+            this.btnSchedule.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnSchedule.Margin = new System.Windows.Forms.Padding(24, 0, 12, 12);
+            this.btnSchedule.Name = "btnSchedule";
+            this.btnSchedule.Size = new System.Drawing.Size(216, 88);
+            this.btnSchedule.TabIndex = 6;
+            this.btnSchedule.Text = "Расписание\r\nсекции и запись";
+            this.btnSchedule.UseVisualStyleBackColor = false;
+            this.btnSchedule.Click += new System.EventHandler(this.btnSchedule_Click);
+            // 
+            // btnStatistics
+            // 
+            this.btnStatistics.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            this.btnStatistics.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnStatistics.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(201, 211, 228);
+            this.btnStatistics.FlatAppearance.BorderSize = 1;
+            this.btnStatistics.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStatistics.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
+            this.btnStatistics.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnStatistics.Margin = new System.Windows.Forms.Padding(24, 0, 12, 12);
+            this.btnStatistics.Name = "btnStatistics";
+            this.btnStatistics.Size = new System.Drawing.Size(216, 88);
+            this.btnStatistics.TabIndex = 7;
+            this.btnStatistics.Text = "Статистика\r\nдиаграммы и показатели";
+            this.btnStatistics.UseVisualStyleBackColor = false;
+            this.btnStatistics.Click += new System.EventHandler(this.btnStatistics_Click);
             // 
             // statusStrip1
             // 

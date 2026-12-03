@@ -350,6 +350,8 @@ def build_menu_diagram(path):
             ("Открыть файл данных...", False),
             ("Сохранить данные (Ctrl+S)", False),
             ("Удалить файл данных...", True),
+            ("Создать резервную копию...", True),
+            ("Восстановить из копии...", True),
             ("Сменить пользователя", False),
             ("Выход", False),
         ]),
@@ -360,9 +362,12 @@ def build_menu_diagram(path):
         (7.25, "Операции", [
             ("Продажи...", False),
             ("Расходы...", True),
+            ("Абонементы...", False),
+            ("Расписание секций...", False),
         ]),
         (10.35, "Отчёты", [
             ("Экономические показатели...", True),
+            ("Статистика и диаграммы...", True),
         ]),
         (13.0, "Справка", [
             ("О программе", False),
@@ -393,16 +398,178 @@ def build_menu_diagram(path):
     plt.close(fig)
 
 
+def build_extension_diagram(path):
+    """Схема дополнительных модулей: абонементы, расписание, статистика."""
+    fig, ax = plt.subplots(figsize=(14.6, 10.8), dpi=170)
+    ax.set_xlim(0, 14.6)
+    ax.set_ylim(0, 10.8)
+    ax.axis("off")
+
+    ax.text(7.3, 10.52, "Схема дополнительных модулей (абонементы, расписание, статистика)",
+            ha="center", va="center", fontsize=13.5, fontweight="bold", color=INK)
+
+    # ---------- зоны ----------
+    zones = [
+        (0.35, 3.02, 4.30, 7.08, "Классы новых сущностей (Models)"),
+        (4.95, 3.30, 5.00, 6.80, "Хранилища и сервисы (Data, Analytics)"),
+        (10.25, 3.30, 4.00, 6.80, "Новые окна интерфейса (Forms)"),
+    ]
+    for x, y, w, h, name in zones:
+        ax.add_patch(Rectangle((x, y), w, h, facecolor="none", edgecolor=SOFT,
+                               linewidth=1.1, linestyle="--", zorder=0))
+        ax.text(x + w / 2.0, y + 0.20, name, ha="center", va="center",
+                fontsize=9.6, style="italic", color=SOFT, zorder=5)
+
+    # ---------- Models ----------
+    g_card = _box(ax, 2.5, 9.95, 3.9, "SubscriptionCard", attrs=(
+        "+ ClientFullName: string",
+        "+ VisitsTotal / VisitsUsed: int",
+        "+ ValidUntil: DateTime",
+        "+ Cost: decimal",
+    ), methods=(
+        "+ UseVisit(): void",
+        "+ StatusText: string",
+        "+ RemainingVisits: int",
+    ))
+    g_session = _box(ax, 2.5, g_card["bottom"] - 0.24, 3.9, "TrainingSession", attrs=(
+        "+ Coach: string",
+        "+ DayOfWeek, StartTime",
+        "+ Capacity / Price",
+        "+ Enrollments: List<Enrollment>",
+    ), methods=(
+        "+ IsFull: bool",
+        "+ SeatsText: string",
+        "+ ScheduleText: string",
+    ))
+    g_enroll = _box(ax, 2.5, g_session["bottom"] - 0.24, 3.9, "Enrollment", attrs=(
+        "+ SessionId: int",
+        "+ ClientFullName: string",
+    ), methods=(
+        "+ EnrolledAt: DateTime",
+    ))
+
+    # ---------- Data / Analytics ----------
+    g_sub_store = _box(ax, 6.2, 9.95, 2.35, "SubscriptionStore", stereotype="«статический»", methods=(
+        "+ Add(...)",
+        "+ UseVisit(id)",
+        "+ Search(...)",
+        "+ SortBy...(...)",
+    ))
+    g_sched_store = _box(ax, 6.2, g_sub_store["bottom"] - 0.25, 2.35, "ScheduleStore",
+                         stereotype="«статический»", methods=(
+        "+ AddSession(...)",
+        "+ Enroll(...)",
+        "+ CancelEnrollment(...)",
+        "+ Search(...)",
+    ))
+    g_backup = _box(ax, 6.2, g_sched_store["bottom"] - 0.25, 2.35, "BackupManager",
+                    stereotype="«статический»", methods=(
+        "+ CreateBackup(reason)",
+        "+ Restore(path)",
+        "+ ListBackups()",
+    ))
+    g_audit = _box(ax, 8.65, 9.95, 2.35, "AuditLogger", stereotype="«статический»", methods=(
+        "+ Log(action, details)",
+        "+ CurrentUser",
+    ))
+    g_chart = _box(ax, 8.65, g_audit["bottom"] - 0.25, 2.35, "ChartRenderer",
+                   stereotype="«статический»", methods=(
+        "+ DrawBarChart(...)",
+        "+ DrawPieChart(...)",
+    ))
+    g_csv = _box(ax, 8.65, g_chart["bottom"] - 0.25, 2.35, "CsvExporter",
+                 stereotype="«статический»", methods=(
+        "+ Export(path, ...)",
+    ))
+
+    # наследование панели диаграмм от Panel
+    ax.add_patch(Rectangle((8.65 - 1.05, 5.25), 2.10, 0.40, facecolor=BG_BOX,
+                           edgecolor=INK, linewidth=1.1, zorder=2))
+    ax.text(8.65, 5.45, "DoubleBufferedPanel", ha="center", va="center",
+            fontsize=8.6, fontweight="bold", color=INK, zorder=4)
+    _line(ax, (8.65, 5.65), (8.65, 5.95))
+    _hollow_triangle(ax, (8.65, 5.95), (0, 1))
+    ax.add_patch(Rectangle((8.65 - 1.05, 5.95), 2.10, 0.40, facecolor="none",
+                           edgecolor=SOFT, linewidth=1.1, linestyle="--", zorder=2))
+    ax.text(8.65, 6.15, "Panel (Windows Forms)", ha="center", va="center",
+            fontsize=8.6, color=SOFT, zorder=4)
+    _label(ax, 9.84, 5.45, "наследование", size=7.2, rotation=90)
+
+    # папка резервных копий
+    ax.add_patch(Rectangle((6.2 - 1.05, 4.05), 2.10, 0.42, facecolor="#FDF3D8",
+                           edgecolor=INK, linewidth=1.1, zorder=2))
+    ax.text(6.2, 4.26, "папка backups/", ha="center", va="center",
+            fontsize=8.6, color="#202020", zorder=4)
+    _arrow(ax, [(6.2, g_backup["bottom"]), (6.2, 4.47)], dashed=True)
+    _label(ax, 7.42, 4.85, "копирует\nфайлы данных", size=7.6)
+
+    # ---------- Forms ----------
+    def form_box(cx, y_top, w, h, title, subtitle):
+        ax.add_patch(Rectangle((cx - w / 2.0, y_top - h), w, h, facecolor=BG_BOX,
+                               edgecolor=INK, linewidth=1.2, zorder=2))
+        ax.text(cx, y_top - 0.30, title, ha="center", va="center",
+                fontsize=9.8, fontweight="bold", color=INK, zorder=4)
+        ax.text(cx, y_top - 0.62, subtitle, ha="center", va="center",
+                fontsize=8.4, color="#202020", zorder=4)
+        return y_top - h
+
+    b1 = form_box(12.25, 9.95, 3.5, 0.95, "SubscriptionCardsForm",
+                  "абонементы и контроль посещений")
+    b2 = form_box(12.25, b1 - 0.25, 3.5, 0.95, "ScheduleForm",
+                  "расписание секций и запись")
+    b3 = form_box(12.25, b2 - 0.25, 3.5, 0.95, "StatisticsForm",
+                  "показатели и диаграммы (GDI+)")
+    form_box(12.25, b3 - 0.25, 3.5, 0.95, "MainForm (базовое окно)",
+             "меню и кнопки перехода к модулям")
+
+    # ---------- связи «окна — хранилища» (через коридоры между зонами) ----------
+    _arrow(ax, [(10.45, 9.30), (10.14, 9.30), (10.14, 8.70), (7.42, 8.70)],
+           dashed=True, color=SOFT)
+    _label(ax, 10.20, 9.00, "использует", size=7.2, rotation=90)
+
+    _arrow(ax, [(10.45, 8.25), (10.14, 8.25), (10.14, 7.52), (7.42, 7.52)],
+           dashed=True, color=SOFT)
+    _label(ax, 10.20, 7.90, "использует", size=7.2, rotation=90)
+
+    _arrow(ax, [(10.45, 6.95), (9.98, 6.95)], dashed=True, color=SOFT)
+
+    # журнал действий из главного окна
+    _arrow(ax, [(12.25, 5.40), (12.25, 5.10), (10.06, 5.10), (10.06, 9.40), (9.87, 9.40)],
+           dashed=True, color=SOFT)
+    _label(ax, 10.06, 6.10, "журналирует\nоперации", size=7.2, rotation=90)
+
+    # ---------- связи «хранилища — модели» ----------
+    _arrow(ax, [(5.02, 9.20), (4.50, 9.05)], color=LINE)
+    _label(ax, 4.78, 9.45, "хранит", size=7.6)
+
+    _arrow(ax, [(5.02, 7.55), (4.50, 6.85)], color=LINE)
+    _label(ax, 4.84, 7.45, "хранит", size=7.6)
+
+    _arrow(ax, [(5.02, 6.95), (4.78, 6.95), (4.78, 4.60), (4.50, 4.60)], color=LINE)
+    _label(ax, 4.90, 5.80, "хранит записи", size=7.4, rotation=90)
+
+    ax.text(7.3, 2.85,
+            "Новые хранилища работают со своими файлами (subscriptions.json, schedule_data.json) "
+            "и не изменяют базовый класс AppData; окно StatisticsForm использует также \n"
+            "ChartRenderer, CsvExporter, DataQuery и FinancialCalculator базового проекта",
+            ha="center", va="center", fontsize=8.4, style="italic", color=SOFT)
+
+    fig.savefig(path, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 def build_all():
     _ensure_dir()
     paths = {
         "class": os.path.join(OUT_DIR, "class_diagram.png"),
         "interaction": os.path.join(OUT_DIR, "interaction_diagram.png"),
         "menu": os.path.join(OUT_DIR, "menu_diagram.png"),
+        "extension": os.path.join(OUT_DIR, "extension_diagram.png"),
     }
     build_class_diagram(paths["class"])
     build_interaction_diagram(paths["interaction"])
     build_menu_diagram(paths["menu"])
+    build_extension_diagram(paths["extension"])
     return paths
 
 

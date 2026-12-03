@@ -21,3 +21,7 @@
 pool_data.json
 .venv_docs/
 docs/pz/__pycache__/
+
+# референсные материалы (не часть проекта)
+Гордей_КУРСОВАЯ_.docx
+docs/ref/

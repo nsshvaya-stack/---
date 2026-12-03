@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
@@ -28,6 +29,27 @@ namespace PoolSystem.Forms
             FillSelectors();
             _visibleSales = DataQuery.SortSalesByDate(DataManager.Data.Sales);
             RefreshGrid();
+
+            // Суммы продаж отображаются зеленым цветом с знаком «+» (визуальный стиль журнала)
+            dgvSales.CellFormatting += dgvSales_CellFormatting;
+        }
+
+        /// <summary>
+        /// Окраска колонки суммы: продажи выделяются зеленым цветом,
+        /// значение дополняется знаком «+» для наглядности журнала.
+        /// </summary>
+        private void dgvSales_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.Value == null || e.ColumnIndex < 0 || e.ColumnIndex >= dgvSales.Columns.Count)
+            {
+                return;
+            }
+
+            if (dgvSales.Columns[e.ColumnIndex].DataPropertyName == "FinalPriceText")
+            {
+                e.Value = "+" + e.Value;
+                e.ForeColor = Color.FromArgb(0, 110, 60);
+            }
         }
 
         // ==================== Инициализация элементов ====================

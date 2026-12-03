@@ -24,6 +24,8 @@ namespace PoolSystem.Forms
         {
             InitializeComponent();
             _role = role;
+            AuditLogger.CurrentUser = _role;
+            AuditLogger.Log("Вход в систему", "роль: " + _role);
             SetupUIForRole();
             RefreshFileStatus();
         }
@@ -44,6 +46,10 @@ namespace PoolSystem.Forms
                 mnuReports.Visible = false;
                 btnExpenses.Visible = false;
                 btnReports.Visible = false;
+                mnuStatistics.Visible = false;
+                btnStatistics.Visible = false;
+                mnuFileBackup.Visible = false;
+                mnuFileRestore.Visible = false;
             }
         }
 
@@ -211,12 +217,108 @@ namespace PoolSystem.Forms
             OpenModule(new ReportsForm());
         }
 
+        private void mnuSubscriptions_Click(object sender, EventArgs e)
+        {
+            OpenModule(new SubscriptionCardsForm());
+        }
+
+        private void btnSubscriptions_Click(object sender, EventArgs e)
+        {
+            OpenModule(new SubscriptionCardsForm());
+        }
+
+        private void mnuSchedule_Click(object sender, EventArgs e)
+        {
+            OpenModule(new ScheduleForm());
+        }
+
+        private void btnSchedule_Click(object sender, EventArgs e)
+        {
+            OpenModule(new ScheduleForm());
+        }
+
+        private void mnuStatistics_Click(object sender, EventArgs e)
+        {
+            OpenModule(new StatisticsForm());
+        }
+
+        private void btnStatistics_Click(object sender, EventArgs e)
+        {
+            OpenModule(new StatisticsForm());
+        }
+
+        // ==================== Резервное копирование ====================
+
+        /// <summary>Создание резервной копии всех файлов данных.</summary>
+        private void mnuFileBackup_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string folder = BackupManager.CreateBackup("вручную");
+                AuditLogger.Log("Создана резервная копия данных", Path.GetFileName(folder));
+
+                ShowInfo("Резервная копия создана:\n" + folder);
+            }
+            catch (PoolDataException ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
+
+        /// <summary>Восстановление данных из выбранной резервной копии.</summary>
+        private void mnuFileRestore_Click(object sender, EventArgs e)
+        {
+            using (FolderBrowserDialog dialog = new FolderBrowserDialog())
+            {
+                dialog.Description = "Выберите папку резервной копии (папки копий хранятся в каталоге «backups» рядом с программой)";
+
+                if (Directory.Exists(BackupManager.BackupsFolder))
+                {
+                    dialog.SelectedPath = BackupManager.BackupsFolder;
+                }
+
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                if (!Confirm("Восстановить данные из выбранной копии? Текущие файлы данных будут перезаписаны."))
+                {
+                    return;
+                }
+
+                try
+                {
+                    BackupManager.Restore(dialog.SelectedPath);
+                    AuditLogger.Log("Восстановление данных из резервной копии", dialog.SelectedPath);
+
+                    // Перезагрузка данных из восстановленных файлов
+                    string restoredPath = Path.Combine(AppContext.BaseDirectory, DataManager.DefaultFileName);
+                    if (File.Exists(restoredPath))
+                    {
+                        DataManager.Load(restoredPath);
+                    }
+                    SubscriptionStore.Initialize();
+                    ScheduleStore.Initialize();
+
+                    RefreshFileStatus();
+                    ShowInfo("Данные восстановлены из резервной копии.");
+                }
+                catch (PoolDataException ex)
+                {
+                    ShowError(ex.Message);
+                }
+            }
+        }
+
         /// <summary>Справка «О программе».</summary>
         private void mnuAbout_Click(object sender, EventArgs e)
         {
             MessageBox.Show(this,
                 "Автоматизированная система «Бассейн ПолесГУ»\n" +
                 "Объектно-ориентированное программное средство расчёта экономических показателей.\n\n" +
+                "Модули: справочники, продажи, расходы, абонементы,\n" +
+                "расписание секций, статистика и диаграммы, резервное копирование.\n\n" +
                 "Учебный курсовой проект по дисциплине\n" +
                 "«Объектно-ориентированное проектирование и программирование».\n" +
                 "Язык программирования: C# (.NET 8).\n" +
