@@ -30,6 +30,7 @@ namespace PoolSystem.Forms
         private System.Windows.Forms.Label lblPreview;
         private System.Windows.Forms.Button btnSell;
         private System.Windows.Forms.Button btnDeleteSale;
+        private System.Windows.Forms.Button btnReceipt;
         private System.Windows.Forms.GroupBox grpSearch;
         private System.Windows.Forms.Label lblClientPattern;
         private System.Windows.Forms.TextBox txtClientPattern;
@@ -64,6 +65,7 @@ namespace PoolSystem.Forms
             this.lblPreview = new System.Windows.Forms.Label();
             this.btnSell = new System.Windows.Forms.Button();
             this.btnDeleteSale = new System.Windows.Forms.Button();
+            this.btnReceipt = new System.Windows.Forms.Button();
             this.grpSearch = new System.Windows.Forms.GroupBox();
             this.lblClientPattern = new System.Windows.Forms.Label();
             this.txtClientPattern = new System.Windows.Forms.TextBox();
@@ -102,6 +104,7 @@ namespace PoolSystem.Forms
             this.grpInput.Controls.Add(this.lblPreview);
             this.grpInput.Controls.Add(this.btnSell);
             this.grpInput.Controls.Add(this.btnDeleteSale);
+            this.grpInput.Controls.Add(this.btnReceipt);
             this.grpInput.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.grpInput.Location = new System.Drawing.Point(12, 10);
             this.grpInput.Name = "grpInput";
@@ -169,7 +172,7 @@ namespace PoolSystem.Forms
             this.btnSell.ForeColor = System.Drawing.Color.White;
             this.btnSell.Location = new System.Drawing.Point(16, 130);
             this.btnSell.Name = "btnSell";
-            this.btnSell.Size = new System.Drawing.Size(200, 42);
+            this.btnSell.Size = new System.Drawing.Size(150, 42);
             this.btnSell.TabIndex = 5;
             this.btnSell.Text = "Оформить продажу";
             this.btnSell.UseVisualStyleBackColor = false;
@@ -177,12 +180,21 @@ namespace PoolSystem.Forms
             // 
             // btnDeleteSale
             // 
-            this.btnDeleteSale.Location = new System.Drawing.Point(232, 130);
+            this.btnDeleteSale.Location = new System.Drawing.Point(174, 130);
             this.btnDeleteSale.Name = "btnDeleteSale";
-            this.btnDeleteSale.Size = new System.Drawing.Size(212, 42);
+            this.btnDeleteSale.Size = new System.Drawing.Size(150, 42);
             this.btnDeleteSale.TabIndex = 6;
             this.btnDeleteSale.Text = "Отменить продажу";
             this.btnDeleteSale.Click += new System.EventHandler(this.btnDeleteSale_Click);
+            // 
+            // btnReceipt
+            // 
+            this.btnReceipt.Location = new System.Drawing.Point(332, 130);
+            this.btnReceipt.Name = "btnReceipt";
+            this.btnReceipt.Size = new System.Drawing.Size(112, 42);
+            this.btnReceipt.TabIndex = 7;
+            this.btnReceipt.Text = "Чек";
+            this.btnReceipt.Click += new System.EventHandler(this.btnReceipt_Click);
             // 
             // grpSearch
             // 

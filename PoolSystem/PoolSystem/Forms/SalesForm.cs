@@ -130,6 +130,14 @@ namespace PoolSystem.Forms
                 RefreshGrid();
                 SetStatus("Продажа оформлена: " + sale.ClientFullName + " — " + sale.ServiceName +
                           " на сумму " + sale.FinalPrice.ToString("0.00") + " руб.");
+
+                if (MessageBox.Show(this,
+                        "Продажа оформлена. Напечатать чек для посетителя?",
+                        "Подтверждение действия",
+                        MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    OpenReceipt(sale);
+                }
             }
             catch (ArgumentNullException ex)
             {
@@ -139,6 +147,29 @@ namespace PoolSystem.Forms
             {
                 ShowError(ex.Message);
             }
+        }
+
+        /// <summary>Открывает окно чека по указанной продаже.</summary>
+        private void OpenReceipt(Sale sale)
+        {
+            int number = DataManager.Data.Sales.IndexOf(sale) + 1;
+            using (ReceiptForm form = new ReceiptForm(sale, number))
+            {
+                form.ShowDialog(this);
+            }
+        }
+
+        /// <summary>Формирует чек по выбранной в журнале продаже (повторная печать).</summary>
+        private void btnReceipt_Click(object sender, EventArgs e)
+        {
+            Sale selected = GetSelectedSale();
+            if (selected == null)
+            {
+                ShowWarning("Следует выбрать продажу в таблице.");
+                return;
+            }
+
+            OpenReceipt(selected);
         }
 
         /// <summary>Отменяет выбранную продажу (с подтверждением).</summary>
