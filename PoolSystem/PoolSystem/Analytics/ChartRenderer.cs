@@ -50,11 +50,12 @@ namespace PoolSystem.Analytics
             g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
             g.Clear(Color.White);
 
+            Color gridColor = Color.FromArgb(225, 229, 236);
             using (Font titleFont = new Font("Segoe UI", 11F, FontStyle.Bold))
             using (Font labelFont = new Font("Segoe UI", 8.25F))
             using (Font valueFont = new Font("Segoe UI", 8.25F, FontStyle.Bold))
             using (Brush textBrush = new SolidBrush(AccentColor))
-            using (Brush gridBrush = new SolidBrush(Color.FromArgb(225, 229, 236)))
+            using (Brush gridBrush = new SolidBrush(gridColor))
             using (Brush barBrush = new SolidBrush(barColor))
             using (StringFormat center = new StringFormat
             {
@@ -91,7 +92,7 @@ namespace PoolSystem.Analytics
                 for (int i = 0; i <= 4; i++)
                 {
                     int y = plot.Bottom - (int)((long)plot.Height * i / 4);
-                    g.DrawLine(new Pen(gridBrush.Color), plot.Left, y, plot.Right, y);
+                    g.DrawLine(new Pen(gridColor), plot.Left, y, plot.Right, y);
 
                     decimal gridValue = maxValue * i / 4m;
                     g.DrawString(FormatShort(gridValue), labelFont,

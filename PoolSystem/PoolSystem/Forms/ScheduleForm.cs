@@ -163,9 +163,11 @@ namespace PoolSystem.Forms
                 return;
             }
 
-            e.ForeColor = _visibleSessions[e.RowIndex].IsFull
+            Color seatsColor = _visibleSessions[e.RowIndex].IsFull
                 ? Color.FromArgb(178, 34, 34)
                 : Color.FromArgb(0, 110, 60);
+            e.CellStyle.ForeColor = seatsColor;
+            e.CellStyle.SelectionForeColor = seatsColor;
         }
 
         /// <summary>Обновляет список записей при выборе секции.</summary>

@@ -48,7 +48,8 @@ namespace PoolSystem.Forms
             if (dgvSales.Columns[e.ColumnIndex].DataPropertyName == "FinalPriceText")
             {
                 e.Value = "+" + e.Value;
-                e.ForeColor = Color.FromArgb(0, 110, 60);
+                e.CellStyle.ForeColor = Color.FromArgb(0, 110, 60);
+                e.CellStyle.SelectionForeColor = Color.FromArgb(0, 110, 60);
             }
         }
 

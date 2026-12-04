@@ -144,18 +144,23 @@ namespace PoolSystem.Forms
                 return;
             }
 
+            Color statusColor;
             switch (e.Value as string)
             {
                 case "Активна":
-                    e.ForeColor = Color.FromArgb(0, 110, 60);
+                    statusColor = Color.FromArgb(0, 110, 60);
                     break;
                 case "Исчерпана":
-                    e.ForeColor = Color.FromArgb(191, 96, 0);
+                    statusColor = Color.FromArgb(191, 96, 0);
                     break;
                 case "Истекла":
-                    e.ForeColor = Color.FromArgb(178, 34, 34);
+                    statusColor = Color.FromArgb(178, 34, 34);
                     break;
+                default:
+                    return;
             }
+            e.CellStyle.ForeColor = statusColor;
+            e.CellStyle.SelectionForeColor = statusColor;
         }
 
         // ==================== Оформление, посещение, удаление ====================
