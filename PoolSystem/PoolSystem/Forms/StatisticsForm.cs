@@ -33,7 +33,7 @@ namespace PoolSystem.Forms
     {
         private static readonly Color ProfitGreen = Color.FromArgb(0, 110, 60);
         private static readonly Color LossRed = Color.FromArgb(178, 34, 34);
-        private static readonly Color ValueNavy = Color.FromArgb(31, 56, 100);
+        private static readonly Color ValueNavy = Color.FromArgb(15, 118, 110);
 
         // Данные для диаграмм (заполняются при пересчете)
         private string[] _barLabels = new string[0];

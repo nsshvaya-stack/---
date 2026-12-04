@@ -128,7 +128,7 @@ namespace PoolSystem.Forms
             // 
             // btnCalculate
             // 
-            this.btnCalculate.BackColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnCalculate.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnCalculate.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCalculate.FlatAppearance.BorderSize = 0;
             this.btnCalculate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -189,7 +189,7 @@ namespace PoolSystem.Forms
             // lblRevenueValue
             // 
             this.lblRevenueValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lblRevenueValue.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.lblRevenueValue.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.lblRevenueValue.Location = new System.Drawing.Point(210, 32);
             this.lblRevenueValue.Name = "lblRevenueValue";
             this.lblRevenueValue.Size = new System.Drawing.Size(194, 20);
@@ -209,7 +209,7 @@ namespace PoolSystem.Forms
             // lblExpensesValue
             // 
             this.lblExpensesValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lblExpensesValue.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.lblExpensesValue.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.lblExpensesValue.Location = new System.Drawing.Point(210, 62);
             this.lblExpensesValue.Name = "lblExpensesValue";
             this.lblExpensesValue.Size = new System.Drawing.Size(194, 20);
@@ -229,7 +229,7 @@ namespace PoolSystem.Forms
             // lblProfitValue
             // 
             this.lblProfitValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lblProfitValue.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.lblProfitValue.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.lblProfitValue.Location = new System.Drawing.Point(210, 92);
             this.lblProfitValue.Name = "lblProfitValue";
             this.lblProfitValue.Size = new System.Drawing.Size(194, 20);
@@ -249,7 +249,7 @@ namespace PoolSystem.Forms
             // lblProfitabilityValue
             // 
             this.lblProfitabilityValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lblProfitabilityValue.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.lblProfitabilityValue.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.lblProfitabilityValue.Location = new System.Drawing.Point(210, 122);
             this.lblProfitabilityValue.Name = "lblProfitabilityValue";
             this.lblProfitabilityValue.Size = new System.Drawing.Size(194, 20);
@@ -269,7 +269,7 @@ namespace PoolSystem.Forms
             // lblSalesCountValue
             // 
             this.lblSalesCountValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lblSalesCountValue.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.lblSalesCountValue.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.lblSalesCountValue.Location = new System.Drawing.Point(210, 152);
             this.lblSalesCountValue.Name = "lblSalesCountValue";
             this.lblSalesCountValue.Size = new System.Drawing.Size(194, 20);
@@ -289,7 +289,7 @@ namespace PoolSystem.Forms
             // lblAvgCheckValue
             // 
             this.lblAvgCheckValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lblAvgCheckValue.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.lblAvgCheckValue.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.lblAvgCheckValue.Location = new System.Drawing.Point(210, 182);
             this.lblAvgCheckValue.Name = "lblAvgCheckValue";
             this.lblAvgCheckValue.Size = new System.Drawing.Size(194, 20);
@@ -309,7 +309,7 @@ namespace PoolSystem.Forms
             // lblDiscountsValue
             // 
             this.lblDiscountsValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lblDiscountsValue.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.lblDiscountsValue.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.lblDiscountsValue.Location = new System.Drawing.Point(210, 212);
             this.lblDiscountsValue.Name = "lblDiscountsValue";
             this.lblDiscountsValue.Size = new System.Drawing.Size(194, 20);
@@ -329,7 +329,7 @@ namespace PoolSystem.Forms
             // lblTopServiceValue
             // 
             this.lblTopServiceValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lblTopServiceValue.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.lblTopServiceValue.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.lblTopServiceValue.Location = new System.Drawing.Point(16, 276);
             this.lblTopServiceValue.Name = "lblTopServiceValue";
             this.lblTopServiceValue.Size = new System.Drawing.Size(388, 40);

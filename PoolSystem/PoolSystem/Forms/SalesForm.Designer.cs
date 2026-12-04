@@ -154,7 +154,7 @@ namespace PoolSystem.Forms
             // lblPreview
             // 
             this.lblPreview.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lblPreview.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.lblPreview.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.lblPreview.Location = new System.Drawing.Point(16, 98);
             this.lblPreview.Name = "lblPreview";
             this.lblPreview.Size = new System.Drawing.Size(428, 22);
@@ -164,7 +164,7 @@ namespace PoolSystem.Forms
             // 
             // btnSell
             // 
-            this.btnSell.BackColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnSell.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnSell.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSell.FlatAppearance.BorderSize = 0;
             this.btnSell.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -278,7 +278,7 @@ namespace PoolSystem.Forms
             // 
             // btnSearch
             // 
-            this.btnSearch.BackColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnSearch.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnSearch.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSearch.FlatAppearance.BorderSize = 0;
             this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;

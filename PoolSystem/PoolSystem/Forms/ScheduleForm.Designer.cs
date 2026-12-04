@@ -149,7 +149,7 @@ namespace PoolSystem.Forms
             // lblHeader
             // 
             this.lblHeader.Font = new System.Drawing.Font("Segoe UI", 13.75F, System.Drawing.FontStyle.Bold);
-            this.lblHeader.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.lblHeader.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.lblHeader.Location = new System.Drawing.Point(12, 9);
             this.lblHeader.Name = "lblHeader";
             this.lblHeader.Size = new System.Drawing.Size(700, 26);
@@ -312,7 +312,7 @@ namespace PoolSystem.Forms
             // 
             // btnAddSession
             // 
-            this.btnAddSession.BackColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnAddSession.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnAddSession.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAddSession.FlatAppearance.BorderSize = 0;
             this.btnAddSession.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -459,7 +459,7 @@ namespace PoolSystem.Forms
             // 
             // btnSearch
             // 
-            this.btnSearch.BackColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnSearch.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnSearch.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSearch.FlatAppearance.BorderSize = 0;
             this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -521,7 +521,7 @@ namespace PoolSystem.Forms
             // lblHint
             // 
             this.lblHint.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.lblHint.ForeColor = System.Drawing.Color.FromArgb(110, 118, 132);
+            this.lblHint.ForeColor = System.Drawing.Color.FromArgb(102, 120, 117);
             this.lblHint.Location = new System.Drawing.Point(16, 160);
             this.lblHint.Name = "lblHint";
             this.lblHint.Size = new System.Drawing.Size(602, 150);
@@ -639,7 +639,7 @@ namespace PoolSystem.Forms
             // 
             // btnEnroll
             // 
-            this.btnEnroll.BackColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnEnroll.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnEnroll.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnEnroll.FlatAppearance.BorderSize = 0;
             this.btnEnroll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;

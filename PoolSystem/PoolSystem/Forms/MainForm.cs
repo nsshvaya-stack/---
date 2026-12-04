@@ -1,4 +1,5 @@
 using System;
+using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using PoolSystem.Data;
@@ -27,7 +28,47 @@ namespace PoolSystem.Forms
             AuditLogger.CurrentUser = _role;
             AuditLogger.Log("Вход в систему", "роль: " + _role);
             SetupUIForRole();
+            SetupTileHover();
             RefreshFileStatus();
+        }
+
+        // ==================== Оформление плиток модулей ====================
+
+        /// <summary>Цвета акцентной темы (бирюзовая палитра).</summary>
+        private static readonly Color TileBackColor = Color.FromArgb(238, 249, 246);
+        private static readonly Color TileForeColor = Color.FromArgb(15, 118, 110);
+        private static readonly Color TileHoverColor = Color.FromArgb(15, 118, 110);
+
+        /// <summary>
+        /// Подключает подсветку плиток модулей при наведении указателя мыши:
+        /// плитка окрашивается в акцентный цвет, текст становится белым.
+        /// </summary>
+        private void SetupTileHover()
+        {
+            Button[] tiles =
+            {
+                btnClients, btnServices, btnSales, btnExpenses,
+                btnReports, btnSubscriptions, btnSchedule, btnStatistics
+            };
+            foreach (Button tile in tiles)
+            {
+                tile.MouseEnter += Tile_MouseEnter;
+                tile.MouseLeave += Tile_MouseLeave;
+            }
+        }
+
+        private void Tile_MouseEnter(object sender, EventArgs e)
+        {
+            Button tile = (Button)sender;
+            tile.BackColor = TileHoverColor;
+            tile.ForeColor = Color.White;
+        }
+
+        private void Tile_MouseLeave(object sender, EventArgs e)
+        {
+            Button tile = (Button)sender;
+            tile.BackColor = TileBackColor;
+            tile.ForeColor = TileForeColor;
         }
 
         // ==================== Настройка интерфейса по роли ====================

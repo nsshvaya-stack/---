@@ -44,7 +44,7 @@ namespace PoolSystem.Forms
             // 
             // btnPrint
             // 
-            this.btnPrint.BackColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnPrint.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnPrint.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnPrint.FlatAppearance.BorderSize = 0;
             this.btnPrint.FlatStyle = System.Windows.Forms.FlatStyle.Flat;

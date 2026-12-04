@@ -305,7 +305,7 @@ namespace PoolSystem.Forms
             // 
             // pnlHeader
             // 
-            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.pnlHeader.Controls.Add(this.lblAppTitle);
             this.pnlHeader.Controls.Add(this.lblAppSubtitle);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
@@ -329,7 +329,7 @@ namespace PoolSystem.Forms
             // 
             this.lblAppSubtitle.AutoSize = true;
             this.lblAppSubtitle.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.lblAppSubtitle.ForeColor = System.Drawing.Color.FromArgb(197, 208, 232);
+            this.lblAppSubtitle.ForeColor = System.Drawing.Color.FromArgb(153, 236, 224);
             this.lblAppSubtitle.Location = new System.Drawing.Point(31, 56);
             this.lblAppSubtitle.Name = "lblAppSubtitle";
             this.lblAppSubtitle.Size = new System.Drawing.Size(443, 17);
@@ -356,13 +356,13 @@ namespace PoolSystem.Forms
             // 
             // btnClients
             // 
-            this.btnClients.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            this.btnClients.BackColor = System.Drawing.Color.FromArgb(238, 249, 246);
             this.btnClients.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnClients.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(201, 211, 228);
+            this.btnClients.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(175, 219, 212);
             this.btnClients.FlatAppearance.BorderSize = 1;
             this.btnClients.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClients.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
-            this.btnClients.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnClients.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnClients.Location = new System.Drawing.Point(27, 27);
             this.btnClients.Margin = new System.Windows.Forms.Padding(24, 24, 12, 12);
             this.btnClients.Name = "btnClients";
@@ -374,13 +374,13 @@ namespace PoolSystem.Forms
             // 
             // btnServices
             // 
-            this.btnServices.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            this.btnServices.BackColor = System.Drawing.Color.FromArgb(238, 249, 246);
             this.btnServices.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnServices.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(201, 211, 228);
+            this.btnServices.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(175, 219, 212);
             this.btnServices.FlatAppearance.BorderSize = 1;
             this.btnServices.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnServices.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
-            this.btnServices.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnServices.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnServices.Location = new System.Drawing.Point(279, 27);
             this.btnServices.Margin = new System.Windows.Forms.Padding(24, 24, 12, 12);
             this.btnServices.Name = "btnServices";
@@ -392,13 +392,13 @@ namespace PoolSystem.Forms
             // 
             // btnSales
             // 
-            this.btnSales.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            this.btnSales.BackColor = System.Drawing.Color.FromArgb(238, 249, 246);
             this.btnSales.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSales.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(201, 211, 228);
+            this.btnSales.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(175, 219, 212);
             this.btnSales.FlatAppearance.BorderSize = 1;
             this.btnSales.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSales.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
-            this.btnSales.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnSales.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnSales.Location = new System.Drawing.Point(531, 27);
             this.btnSales.Margin = new System.Windows.Forms.Padding(24, 24, 12, 12);
             this.btnSales.Name = "btnSales";
@@ -410,13 +410,13 @@ namespace PoolSystem.Forms
             // 
             // btnExpenses
             // 
-            this.btnExpenses.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            this.btnExpenses.BackColor = System.Drawing.Color.FromArgb(238, 249, 246);
             this.btnExpenses.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnExpenses.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(201, 211, 228);
+            this.btnExpenses.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(175, 219, 212);
             this.btnExpenses.FlatAppearance.BorderSize = 1;
             this.btnExpenses.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnExpenses.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
-            this.btnExpenses.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnExpenses.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnExpenses.Location = new System.Drawing.Point(27, 127);
             this.btnExpenses.Margin = new System.Windows.Forms.Padding(24, 0, 12, 12);
             this.btnExpenses.Name = "btnExpenses";
@@ -428,13 +428,13 @@ namespace PoolSystem.Forms
             // 
             // btnReports
             // 
-            this.btnReports.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            this.btnReports.BackColor = System.Drawing.Color.FromArgb(238, 249, 246);
             this.btnReports.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnReports.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(201, 211, 228);
+            this.btnReports.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(175, 219, 212);
             this.btnReports.FlatAppearance.BorderSize = 1;
             this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReports.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
-            this.btnReports.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnReports.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnReports.Location = new System.Drawing.Point(279, 127);
             this.btnReports.Margin = new System.Windows.Forms.Padding(24, 0, 12, 12);
             this.btnReports.Name = "btnReports";
@@ -446,13 +446,13 @@ namespace PoolSystem.Forms
             // 
             // btnSubscriptions
             // 
-            this.btnSubscriptions.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            this.btnSubscriptions.BackColor = System.Drawing.Color.FromArgb(238, 249, 246);
             this.btnSubscriptions.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSubscriptions.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(201, 211, 228);
+            this.btnSubscriptions.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(175, 219, 212);
             this.btnSubscriptions.FlatAppearance.BorderSize = 1;
             this.btnSubscriptions.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSubscriptions.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
-            this.btnSubscriptions.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnSubscriptions.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnSubscriptions.Margin = new System.Windows.Forms.Padding(24, 0, 12, 12);
             this.btnSubscriptions.Name = "btnSubscriptions";
             this.btnSubscriptions.Size = new System.Drawing.Size(216, 88);
@@ -463,13 +463,13 @@ namespace PoolSystem.Forms
             // 
             // btnSchedule
             // 
-            this.btnSchedule.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            this.btnSchedule.BackColor = System.Drawing.Color.FromArgb(238, 249, 246);
             this.btnSchedule.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSchedule.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(201, 211, 228);
+            this.btnSchedule.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(175, 219, 212);
             this.btnSchedule.FlatAppearance.BorderSize = 1;
             this.btnSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSchedule.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
-            this.btnSchedule.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnSchedule.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnSchedule.Margin = new System.Windows.Forms.Padding(24, 0, 12, 12);
             this.btnSchedule.Name = "btnSchedule";
             this.btnSchedule.Size = new System.Drawing.Size(216, 88);
@@ -480,13 +480,13 @@ namespace PoolSystem.Forms
             // 
             // btnStatistics
             // 
-            this.btnStatistics.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            this.btnStatistics.BackColor = System.Drawing.Color.FromArgb(238, 249, 246);
             this.btnStatistics.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnStatistics.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(201, 211, 228);
+            this.btnStatistics.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(175, 219, 212);
             this.btnStatistics.FlatAppearance.BorderSize = 1;
             this.btnStatistics.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnStatistics.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
-            this.btnStatistics.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnStatistics.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnStatistics.Margin = new System.Windows.Forms.Padding(24, 0, 12, 12);
             this.btnStatistics.Name = "btnStatistics";
             this.btnStatistics.Size = new System.Drawing.Size(216, 88);

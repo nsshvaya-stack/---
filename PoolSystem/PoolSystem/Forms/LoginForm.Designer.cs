@@ -40,7 +40,7 @@ namespace PoolSystem.Forms
             // lblTitle
             // 
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.lblTitle.Location = new System.Drawing.Point(12, 22);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(416, 38);
@@ -51,7 +51,7 @@ namespace PoolSystem.Forms
             // lblSubtitle
             // 
             this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 9.25F);
-            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(96, 108, 130);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(88, 122, 117);
             this.lblSubtitle.Location = new System.Drawing.Point(12, 62);
             this.lblSubtitle.Name = "lblSubtitle";
             this.lblSubtitle.Size = new System.Drawing.Size(416, 40);
@@ -84,7 +84,7 @@ namespace PoolSystem.Forms
             // 
             // btnLogin
             // 
-            this.btnLogin.BackColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnLogin.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnLogin.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnLogin.FlatAppearance.BorderSize = 0;
             this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;

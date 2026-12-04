@@ -14,12 +14,12 @@ namespace PoolSystem.Analytics
     public static class ChartRenderer
     {
         /// <summary>Акцентный цвет приложения (темно-синий).</summary>
-        public static readonly Color AccentColor = Color.FromArgb(31, 56, 100);
+        public static readonly Color AccentColor = Color.FromArgb(15, 118, 110);
 
         /// <summary>Палитра секторов круговой диаграммы.</summary>
         public static readonly Color[] PiePalette =
         {
-            Color.FromArgb(31, 56, 100),
+            Color.FromArgb(15, 118, 110),
             Color.FromArgb(70, 130, 180),
             Color.FromArgb(46, 139, 87),
             Color.FromArgb(205, 133, 63),
@@ -96,7 +96,7 @@ namespace PoolSystem.Analytics
 
                     decimal gridValue = maxValue * i / 4m;
                     g.DrawString(FormatShort(gridValue), labelFont,
-                                 new SolidBrush(Color.FromArgb(110, 118, 132)),
+                                 new SolidBrush(Color.FromArgb(102, 120, 117)),
                                  plot.Left - 8, y,
                                  new StringFormat
                                  {
@@ -140,7 +140,7 @@ namespace PoolSystem.Analytics
 
                     // Подпись под столбцом
                     g.DrawString(labels[i], labelFont,
-                                 new SolidBrush(Color.FromArgb(110, 118, 132)),
+                                 new SolidBrush(Color.FromArgb(102, 120, 117)),
                                  plot.Left + slot * i + slot / 2f, plot.Bottom + 6, center);
                 }
             }
@@ -241,7 +241,7 @@ namespace PoolSystem.Analytics
                                         percent.ToString("0.0") + "%";
 
                     g.DrawString(legendText, labelFont,
-                                 new SolidBrush(Color.FromArgb(60, 66, 78)),
+                                 new SolidBrush(Color.FromArgb(33, 61, 57)),
                                  legendX + 18, legendY);
                     legendY += rowHeight;
                 }

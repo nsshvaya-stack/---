@@ -99,7 +99,7 @@ namespace PoolSystem.Forms
             // lblHeader
             // 
             this.lblHeader.Font = new System.Drawing.Font("Segoe UI", 13.75F, System.Drawing.FontStyle.Bold);
-            this.lblHeader.ForeColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.lblHeader.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.lblHeader.Location = new System.Drawing.Point(12, 9);
             this.lblHeader.Name = "lblHeader";
             this.lblHeader.Size = new System.Drawing.Size(700, 26);
@@ -127,7 +127,7 @@ namespace PoolSystem.Forms
             // 
             // btnRefresh
             // 
-            this.btnRefresh.BackColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnRefresh.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnRefresh.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRefresh.FlatAppearance.BorderSize = 0;
             this.btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -153,7 +153,7 @@ namespace PoolSystem.Forms
             // lblGenerated
             // 
             this.lblGenerated.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.lblGenerated.ForeColor = System.Drawing.Color.FromArgb(110, 118, 132);
+            this.lblGenerated.ForeColor = System.Drawing.Color.FromArgb(102, 120, 117);
             this.lblGenerated.Location = new System.Drawing.Point(640, 52);
             this.lblGenerated.Name = "lblGenerated";
             this.lblGenerated.Size = new System.Drawing.Size(368, 20);
@@ -343,7 +343,7 @@ namespace PoolSystem.Forms
             // lblNote
             // 
             this.lblNote.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.lblNote.ForeColor = System.Drawing.Color.FromArgb(110, 118, 132);
+            this.lblNote.ForeColor = System.Drawing.Color.FromArgb(102, 120, 117);
             this.lblNote.Location = new System.Drawing.Point(16, 290);
             this.lblNote.Name = "lblNote";
             this.lblNote.Size = new System.Drawing.Size(218, 160);

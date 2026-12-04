@@ -158,7 +158,7 @@ namespace PoolSystem.Forms
             // 
             // btnAdd
             // 
-            this.btnAdd.BackColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnAdd.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnAdd.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAdd.FlatAppearance.BorderSize = 0;
             this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -260,7 +260,7 @@ namespace PoolSystem.Forms
             // 
             // btnSearch
             // 
-            this.btnSearch.BackColor = System.Drawing.Color.FromArgb(31, 56, 100);
+            this.btnSearch.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
             this.btnSearch.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSearch.FlatAppearance.BorderSize = 0;
             this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
