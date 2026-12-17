@@ -548,6 +548,7 @@ namespace PoolSystem.Forms
             this.dgvSessions.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvSessions.BackgroundColor = System.Drawing.Color.White;
             this.dgvSessions.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvSessions.AutoGenerateColumns = false;
             this.dgvSessions.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colSessionName,
             this.colSessionCoach,
@@ -673,6 +674,7 @@ namespace PoolSystem.Forms
             this.dgvEnrollments.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvEnrollments.BackgroundColor = System.Drawing.Color.White;
             this.dgvEnrollments.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvEnrollments.AutoGenerateColumns = false;
             this.dgvEnrollments.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colEnrollClient,
             this.colEnrollDate});

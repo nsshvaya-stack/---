@@ -347,6 +347,7 @@ namespace PoolSystem.Forms
             this.dgvReportDetails.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvReportDetails.BackgroundColor = System.Drawing.Color.White;
             this.dgvReportDetails.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvReportDetails.AutoGenerateColumns = false;
             this.dgvReportDetails.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colReportDate,
             this.colReportClient,

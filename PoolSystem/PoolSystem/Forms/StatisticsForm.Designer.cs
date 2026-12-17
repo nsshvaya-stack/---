@@ -377,6 +377,7 @@ namespace PoolSystem.Forms
             this.dgvTopClients.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvTopClients.BackgroundColor = System.Drawing.Color.White;
             this.dgvTopClients.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvTopClients.AutoGenerateColumns = false;
             this.dgvTopClients.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colTopClient,
             this.colTopSalesCount,

@@ -455,6 +455,7 @@ namespace PoolSystem.Forms
             this.dgvCards.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvCards.BackgroundColor = System.Drawing.Color.White;
             this.dgvCards.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvCards.AutoGenerateColumns = false;
             this.dgvCards.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colCardId,
             this.colCardClient,
