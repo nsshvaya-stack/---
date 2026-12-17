@@ -263,9 +263,9 @@ def set_page_numbering_start(section, start):
 
 
 def add_continuation_header(section, text):
-    """Колонтитул раздела приложения: на первой странице — только номер страницы,
-    на следующих страницах — номер страницы и «Продолжение приложения X» по центру.
-    Нумерация страниц продолжается от предыдущих разделов."""
+    """Раздел приложения: «Продолжение приложения X» — вверху по центру начиная
+    со второй страницы раздела; номер страницы — внизу по центру на всех
+    страницах. Нумерация страниц продолжается от предыдущих разделов."""
     # унаследованный сброс нумерации убираем: приложения продолжают общую нумерацию
     sect_pr = section._sectPr
     pg = sect_pr.find(qn("w:pgNumType"))
@@ -274,24 +274,20 @@ def add_continuation_header(section, text):
 
     section.different_first_page_header_footer = True
 
+    # верхний колонтитул: на первой странице пусто, далее — продолжение приложения
     section.header.is_linked_to_previous = False
-    p_num = section.header.paragraphs[0]
-    p_num.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = p_num.add_run()
-    _set_run_font(run, size=12)
-    _add_field(run, "PAGE")
-
-    p_cont = section.header.add_paragraph()
+    p_cont = section.header.paragraphs[0]
     p_cont.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r_cont = p_cont.add_run(text)
     _set_run_font(r_cont, size=12)
 
     section.first_page_header.is_linked_to_previous = False
-    fp = section.first_page_header.paragraphs[0]
-    fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    f_run = fp.add_run()
-    _set_run_font(f_run, size=12)
-    _add_field(f_run, "PAGE")
+
+    # нижний колонтитул: номер страницы на всех страницах раздела
+    section.footer.is_linked_to_previous = False
+    _add_page_number(section.footer.paragraphs[0])
+    section.first_page_footer.is_linked_to_previous = False
+    _add_page_number(section.first_page_footer.paragraphs[0])
 
 
 def add_table(doc, header, rows, widths_cm=None, font_size=12, align_right_cols=()):
@@ -357,14 +353,18 @@ def _add_field(run, instr):
         run._r.append(el)
 
 
-def add_page_number_header(section):
-    """Номер страницы вверху по центру (Times New Roman 12 pt)."""
-    section.header.is_linked_to_previous = False
-    p = section.header.paragraphs[0]
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = p.add_run()
+def _add_page_number(paragraph):
+    """Поле номера страницы по центру абзаца (Times New Roman 12 pt)."""
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run = paragraph.add_run()
     _set_run_font(run, size=12)
     _add_field(run, "PAGE")
+
+
+def add_page_number_footer(section):
+    """Номер страницы внизу по центру (Times New Roman 12 pt)."""
+    section.footer.is_linked_to_previous = False
+    _add_page_number(section.footer.paragraphs[0])
 
 
 def add_toc(doc):

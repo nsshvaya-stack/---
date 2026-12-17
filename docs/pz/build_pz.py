@@ -19,7 +19,7 @@ from docx.enum.section import WD_SECTION
 
 import diagrams
 from doc_helpers import (Counters, add_continuation_header,
-                         add_page_number_header, set_page_numbering_start,
+                         add_page_number_footer, set_page_numbering_start,
                          setup_section, setup_styles)
 import content_front as front
 import content_ch1 as ch1
@@ -50,7 +50,7 @@ def main():
     #     поэтому первая страница текста — страница 2 ---
     section = doc.add_section(WD_SECTION.NEW_PAGE)
     setup_section(section)
-    add_page_number_header(section)
+    add_page_number_footer(section)
     set_page_numbering_start(section, 2)
 
     abstract_p = front.abstract_paragraph(doc)
