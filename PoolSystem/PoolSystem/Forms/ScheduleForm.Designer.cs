@@ -53,6 +53,7 @@ namespace PoolSystem.Forms
         private System.Windows.Forms.NumericUpDown nudPriceTo;
         private System.Windows.Forms.Button btnSearch;
         private System.Windows.Forms.Button btnReset;
+        private System.Windows.Forms.Button btnRefresh;
         private System.Windows.Forms.Label lblSort;
         private System.Windows.Forms.Button btnSortSchedule;
         private System.Windows.Forms.Button btnSortPrice;
@@ -110,6 +111,7 @@ namespace PoolSystem.Forms
             this.nudPriceTo = new System.Windows.Forms.NumericUpDown();
             this.btnSearch = new System.Windows.Forms.Button();
             this.btnReset = new System.Windows.Forms.Button();
+            this.btnRefresh = new System.Windows.Forms.Button();
             this.lblSort = new System.Windows.Forms.Label();
             this.btnSortSchedule = new System.Windows.Forms.Button();
             this.btnSortPrice = new System.Windows.Forms.Button();
@@ -482,6 +484,15 @@ namespace PoolSystem.Forms
             this.btnReset.Text = "Сбросить";
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
             // 
+            // btnRefresh
+            // 
+            this.btnRefresh.Location = new System.Drawing.Point(860, 6);
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Size = new System.Drawing.Size(148, 32);
+            this.btnRefresh.TabIndex = 30;
+            this.btnRefresh.Text = "Обновить";
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
+            // 
             // lblSort
             // 
             this.lblSort.Location = new System.Drawing.Point(16, 119);
@@ -737,6 +748,7 @@ namespace PoolSystem.Forms
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1020, 700);
             this.Controls.Add(this.lblHeader);
+            this.Controls.Add(this.btnRefresh);
             this.Controls.Add(this.grpEnroll);
             this.Controls.Add(this.dgvSessions);
             this.Controls.Add(this.grpSearch);

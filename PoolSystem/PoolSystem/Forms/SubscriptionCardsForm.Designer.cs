@@ -43,6 +43,7 @@ namespace PoolSystem.Forms
         private System.Windows.Forms.ComboBox cmbSearchStatus;
         private System.Windows.Forms.Button btnSearch;
         private System.Windows.Forms.Button btnReset;
+        private System.Windows.Forms.Button btnRefresh;
         private System.Windows.Forms.Label lblSort;
         private System.Windows.Forms.Button btnSortDate;
         private System.Windows.Forms.Button btnSortRemaining;
@@ -87,6 +88,7 @@ namespace PoolSystem.Forms
             this.cmbSearchStatus = new System.Windows.Forms.ComboBox();
             this.btnSearch = new System.Windows.Forms.Button();
             this.btnReset = new System.Windows.Forms.Button();
+            this.btnRefresh = new System.Windows.Forms.Button();
             this.lblSort = new System.Windows.Forms.Label();
             this.btnSortDate = new System.Windows.Forms.Button();
             this.btnSortRemaining = new System.Windows.Forms.Button();
@@ -274,6 +276,7 @@ namespace PoolSystem.Forms
             this.grpSearch.Controls.Add(this.cmbSearchStatus);
             this.grpSearch.Controls.Add(this.btnSearch);
             this.grpSearch.Controls.Add(this.btnReset);
+            this.grpSearch.Controls.Add(this.btnRefresh);
             this.grpSearch.Controls.Add(this.lblSort);
             this.grpSearch.Controls.Add(this.btnSortDate);
             this.grpSearch.Controls.Add(this.btnSortRemaining);
@@ -345,6 +348,15 @@ namespace PoolSystem.Forms
             this.btnReset.TabIndex = 5;
             this.btnReset.Text = "Сбросить";
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
+            // 
+            // btnRefresh
+            // 
+            this.btnRefresh.Location = new System.Drawing.Point(366, 68);
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Size = new System.Drawing.Size(110, 32);
+            this.btnRefresh.TabIndex = 30;
+            this.btnRefresh.Text = "Обновить";
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
             // 
             // lblSort
             // 

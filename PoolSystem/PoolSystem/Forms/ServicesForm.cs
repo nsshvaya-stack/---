@@ -28,6 +28,7 @@ namespace PoolSystem.Forms
             FillServiceTypes();
             _visibleServices = new List<Service>(DataManager.Data.Services);
             RefreshGrid();
+            this.Activated += ModuleForm_Activated;
         }
 
         // ==================== Справочники и отображение ====================
@@ -181,6 +182,56 @@ namespace PoolSystem.Forms
             txtPrice.Clear();
             cmbType.SelectedIndex = 0;
             txtName.Focus();
+        }
+
+        /// <summary>Автоматически обновляет данные при возврате фокуса в окно.</summary>
+        private void ModuleForm_Activated(object sender, EventArgs e)
+        {
+            ReloadData();
+        }
+
+        /// <summary>Кнопка «Обновить»: перечитывает данные и повторяет текущий поиск.</summary>
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            ReloadData();
+            SetStatus("Данные обновлены из файла данных.");
+        }
+
+        /// <summary>
+        /// Перечитывает данные из памяти: повторяет текущие условия поиска
+        /// и обновляет таблицу. Вызывается кнопкой «Обновить» и автоматически
+        /// при активации окна.
+        /// </summary>
+        private void ReloadData()
+        {
+            decimal? priceFrom = null;
+            decimal? priceTo = null;
+            decimal value;
+
+            if (!string.IsNullOrWhiteSpace(txtPriceFrom.Text)
+                && TryParsePrice(txtPriceFrom.Text, out value))
+            {
+                priceFrom = value;
+            }
+
+            if (!string.IsNullOrWhiteSpace(txtPriceTo.Text)
+                && TryParsePrice(txtPriceTo.Text, out value))
+            {
+                priceTo = value;
+            }
+
+            string serviceType = cmbSearchType.SelectedIndex <= 0
+                ? null
+                : cmbSearchType.SelectedItem.ToString();
+
+            _visibleServices = DataQuery.SearchServices(
+                DataManager.Data.Services,
+                txtSearchName.Text,
+                serviceType,
+                priceFrom,
+                priceTo);
+
+            RefreshGrid();
         }
 
         // ==================== Поиск и сортировка ====================

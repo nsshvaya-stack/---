@@ -32,6 +32,7 @@ namespace PoolSystem.Forms
             FillStatusFilter();
             _visibleCards = new List<SubscriptionCard>(SubscriptionStore.Cards);
             RefreshGrid();
+            this.Activated += ModuleForm_Activated;
         }
 
         // ==================== Справочники и отображение ====================
@@ -268,6 +269,59 @@ namespace PoolSystem.Forms
             {
                 ShowError(ex.Message);
             }
+        }
+
+        /// <summary>Автоматически обновляет данные при возврате фокуса в окно.</summary>
+        private void ModuleForm_Activated(object sender, EventArgs e)
+        {
+            ReloadData();
+        }
+
+        /// <summary>Кнопка «Обновить»: перечитывает данные и повторяет текущий поиск.</summary>
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            ReloadData();
+            SetStatus("Данные обновлены из файла данных.");
+        }
+
+        /// <summary>
+        /// Перечитывает данные из памяти: обновляет списки клиентов и услуг,
+        /// повторяет текущий поиск и обновляет таблицу карточек. Вызывается
+        /// кнопкой «Обновить» и автоматически при активации окна.
+        /// </summary>
+        private void ReloadData()
+        {
+            string clientName = cmbClient.Text;
+            string serviceName = cmbService.Text;
+
+            FillCombos();
+
+            // восстанавливаем выбор пользователя, если элемент еще существует
+            foreach (object item in cmbClient.Items)
+            {
+                Client client = item as Client;
+                if (client != null && client.FullName == clientName)
+                {
+                    cmbClient.SelectedItem = item;
+                    break;
+                }
+            }
+            foreach (object item in cmbService.Items)
+            {
+                Service service = item as Service;
+                if (service != null && service.Name == serviceName)
+                {
+                    cmbService.SelectedItem = item;
+                    break;
+                }
+            }
+
+            _visibleCards = SubscriptionStore.Search(
+                SubscriptionStore.Cards,
+                txtSearchClient.Text,
+                cmbSearchStatus.SelectedItem as string ?? SubscriptionStore.AnyStatus);
+
+            RefreshGrid();
         }
 
         // ==================== Поиск и сортировка ====================

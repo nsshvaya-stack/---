@@ -26,6 +26,7 @@ namespace PoolSystem.Forms
             InitializeComponent();
             _visibleExpenses = DataQuery.SortExpensesByDate(DataManager.Data.Expenses);
             RefreshGrid();
+            this.Activated += ModuleForm_Activated;
         }
 
         // ==================== Добавление, изменение, удаление ====================
@@ -160,6 +161,56 @@ namespace PoolSystem.Forms
             txtPurpose.Clear();
             txtAmount.Clear();
             txtPurpose.Focus();
+        }
+
+        /// <summary>Автоматически обновляет данные при возврате фокуса в окно.</summary>
+        private void ModuleForm_Activated(object sender, EventArgs e)
+        {
+            ReloadData();
+        }
+
+        /// <summary>Кнопка «Обновить»: перечитывает данные и повторяет текущий поиск.</summary>
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            ReloadData();
+            SetStatus("Данные обновлены из файла данных.");
+        }
+
+        /// <summary>
+        /// Перечитывает данные из памяти: повторяет текущие условия поиска
+        /// и обновляет таблицу. Вызывается кнопкой «Обновить» и автоматически
+        /// при активации окна.
+        /// </summary>
+        private void ReloadData()
+        {
+            decimal? amountFrom = null;
+            decimal? amountTo = null;
+            decimal value;
+
+            if (!string.IsNullOrWhiteSpace(txtAmountFrom.Text)
+                && TryParseAmount(txtAmountFrom.Text, out value))
+            {
+                amountFrom = value;
+            }
+
+            if (!string.IsNullOrWhiteSpace(txtAmountTo.Text)
+                && TryParseAmount(txtAmountTo.Text, out value))
+            {
+                amountTo = value;
+            }
+
+            DateTime? dateFrom = chkUsePeriod.Checked ? dtpDateFrom.Value.Date : (DateTime?)null;
+            DateTime? dateTo = chkUsePeriod.Checked ? dtpDateTo.Value.Date : (DateTime?)null;
+
+            _visibleExpenses = DataQuery.SearchExpenses(
+                DataManager.Data.Expenses,
+                txtSearchPurpose.Text,
+                amountFrom,
+                amountTo,
+                dateFrom,
+                dateTo);
+
+            RefreshGrid();
         }
 
         // ==================== Поиск и сортировка ====================

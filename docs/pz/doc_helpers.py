@@ -206,8 +206,20 @@ def add_image(doc, path, width_cm=16.0):
     return p
 
 
+def empty_line(doc, size=12):
+    """Пустая строка между рисунком (таблицей) и его названием."""
+    p = doc.add_paragraph()
+    p.paragraph_format.first_line_indent = Cm(0)
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(0)
+    run = p.add_run("")
+    _set_run_font(run, size=size)
+    return p
+
+
 def figure_caption(doc, text):
-    """Подпись рисунка под изображением."""
+    """Подпись рисунка под изображением (перед названием — пустая строка)."""
+    empty_line(doc)
     p = doc.add_paragraph(style="FigureCaption")
     run = p.add_run(text)
     _set_run_font(run, size=12)
@@ -215,11 +227,71 @@ def figure_caption(doc, text):
 
 
 def table_caption(doc, text):
-    """Надпись «Таблица X.Y – Название» перед таблицей."""
+    """Надпись «Таблица X.Y – Название» перед таблицей (после названия — пустая строка)."""
     p = doc.add_paragraph(style="TableCaption")
     run = p.add_run(text)
     _set_run_font(run, size=12)
+    empty_line(doc)
     return p
+
+
+def appendix_heading(doc, letter, title):
+    """Заголовок приложения: «ПРИЛОЖЕНИЕ А» прописными по правому краю,
+    на следующей строке — наименование приложения обычным шрифтом по центру."""
+    p = doc.add_paragraph(style="Heading 1")
+    p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    run = p.add_run("ПРИЛОЖЕНИЕ " + letter)
+    _set_run_font(run, size=16, bold=True)
+    t = doc.add_paragraph()
+    t.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    t.paragraph_format.first_line_indent = Cm(0)
+    t.paragraph_format.space_before = Pt(0)
+    t.paragraph_format.space_after = Pt(6)
+    tr = t.add_run(title)
+    _set_run_font(tr, size=14, bold=True)
+    return p
+
+
+def set_page_numbering_start(section, start):
+    """Начинает нумерацию страниц раздела с заданного номера."""
+    sect_pr = section._sectPr
+    pg = sect_pr.find(qn("w:pgNumType"))
+    if pg is None:
+        pg = OxmlElement("w:pgNumType")
+        sect_pr.append(pg)
+    pg.set(qn("w:start"), str(start))
+
+
+def add_continuation_header(section, text):
+    """Колонтитул раздела приложения: на первой странице — только номер страницы,
+    на следующих страницах — номер страницы и «Продолжение приложения X» по центру.
+    Нумерация страниц продолжается от предыдущих разделов."""
+    # унаследованный сброс нумерации убираем: приложения продолжают общую нумерацию
+    sect_pr = section._sectPr
+    pg = sect_pr.find(qn("w:pgNumType"))
+    if pg is not None:
+        sect_pr.remove(pg)
+
+    section.different_first_page_header_footer = True
+
+    section.header.is_linked_to_previous = False
+    p_num = section.header.paragraphs[0]
+    p_num.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run = p_num.add_run()
+    _set_run_font(run, size=12)
+    _add_field(run, "PAGE")
+
+    p_cont = section.header.add_paragraph()
+    p_cont.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r_cont = p_cont.add_run(text)
+    _set_run_font(r_cont, size=12)
+
+    section.first_page_header.is_linked_to_previous = False
+    fp = section.first_page_header.paragraphs[0]
+    fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    f_run = fp.add_run()
+    _set_run_font(f_run, size=12)
+    _add_field(f_run, "PAGE")
 
 
 def add_table(doc, header, rows, widths_cm=None, font_size=12, align_right_cols=()):

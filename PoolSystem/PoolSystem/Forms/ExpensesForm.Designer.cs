@@ -44,6 +44,7 @@ namespace PoolSystem.Forms
         private System.Windows.Forms.CheckBox chkUsePeriod;
         private System.Windows.Forms.Button btnSearch;
         private System.Windows.Forms.Button btnReset;
+        private System.Windows.Forms.Button btnRefresh;
         private System.Windows.Forms.Button btnSortDate;
         private System.Windows.Forms.Button btnSortAmount;
         private System.Windows.Forms.DataGridView dgvExpenses;
@@ -78,6 +79,7 @@ namespace PoolSystem.Forms
             this.chkUsePeriod = new System.Windows.Forms.CheckBox();
             this.btnSearch = new System.Windows.Forms.Button();
             this.btnReset = new System.Windows.Forms.Button();
+            this.btnRefresh = new System.Windows.Forms.Button();
             this.btnSortDate = new System.Windows.Forms.Button();
             this.btnSortAmount = new System.Windows.Forms.Button();
             this.dgvExpenses = new System.Windows.Forms.DataGridView();
@@ -188,6 +190,7 @@ namespace PoolSystem.Forms
             this.grpSearch.Controls.Add(this.chkUsePeriod);
             this.grpSearch.Controls.Add(this.btnSearch);
             this.grpSearch.Controls.Add(this.btnReset);
+            this.grpSearch.Controls.Add(this.btnRefresh);
             this.grpSearch.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.grpSearch.Location = new System.Drawing.Point(492, 10);
             this.grpSearch.Name = "grpSearch";
@@ -312,6 +315,15 @@ namespace PoolSystem.Forms
             this.btnReset.TabIndex = 12;
             this.btnReset.Text = "Сбросить";
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
+            // 
+            // btnRefresh
+            // 
+            this.btnRefresh.Location = new System.Drawing.Point(406, 106);
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Size = new System.Drawing.Size(106, 32);
+            this.btnRefresh.TabIndex = 30;
+            this.btnRefresh.Text = "Обновить";
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
             // 
             // btnSortDate
             // 

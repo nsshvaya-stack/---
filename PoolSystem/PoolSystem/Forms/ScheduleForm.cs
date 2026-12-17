@@ -43,6 +43,7 @@ namespace PoolSystem.Forms
             FillClients();
             _visibleSessions = ScheduleStore.SortBySchedule(ScheduleStore.Sessions);
             RefreshSessions();
+            this.Activated += ModuleForm_Activated;
         }
 
         // ==================== Справочники и отображение ====================
@@ -347,6 +348,56 @@ namespace PoolSystem.Forms
             {
                 ShowError(ex.Message);
             }
+        }
+
+        /// <summary>Автоматически обновляет данные при возврате фокуса в окно.</summary>
+        private void ModuleForm_Activated(object sender, EventArgs e)
+        {
+            ReloadData();
+        }
+
+        /// <summary>Кнопка «Обновить»: перечитывает данные и повторяет текущий поиск.</summary>
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            ReloadData();
+            SetStatus("Данные обновлены из файла данных.");
+        }
+
+        /// <summary>
+        /// Перечитывает данные из памяти: обновляет список клиентов для записи,
+        /// повторяет текущий поиск и обновляет таблицы секций и записей.
+        /// Вызывается кнопкой «Обновить» и автоматически при активации окна.
+        /// </summary>
+        private void ReloadData()
+        {
+            string clientName = cmbClientEnroll.Text;
+
+            FillClients();
+
+            // восстанавливаем выбор пользователя, если элемент еще существует
+            foreach (object item in cmbClientEnroll.Items)
+            {
+                Client client = item as Client;
+                if (client != null && client.FullName == clientName)
+                {
+                    cmbClientEnroll.SelectedItem = item;
+                    break;
+                }
+            }
+
+            DayOfWeek? day = cmbSearchDay.SelectedIndex <= 0
+                ? (DayOfWeek?)null
+                : GetDayByIndex(cmbSearchDay.SelectedIndex - 1);
+
+            decimal? priceFrom = chkUsePrice.Checked ? (decimal?)nudPriceFrom.Value : null;
+            decimal? priceTo = chkUsePrice.Checked && nudPriceTo.Value > 0m
+                ? (decimal?)nudPriceTo.Value
+                : null;
+
+            _visibleSessions = ScheduleStore.Search(
+                ScheduleStore.Sessions, txtSearchCoach.Text, day, priceFrom, priceTo);
+
+            RefreshSessions();
         }
 
         // ==================== Поиск и сортировка ====================

@@ -15,10 +15,12 @@ IMG_DIR = os.path.join(HERE, "img")
 OUT = os.path.join(HERE, "Пояснительная_записка_курсовой_проект.docx")
 
 from docx import Document
+from docx.enum.section import WD_SECTION
 
 import diagrams
-from doc_helpers import (Counters, add_page_number_header, setup_section,
-                         setup_styles)
+from doc_helpers import (Counters, add_continuation_header,
+                         add_page_number_header, set_page_numbering_start,
+                         setup_section, setup_styles)
 import content_front as front
 import content_ch1 as ch1
 import content_ch2 as ch2
@@ -35,15 +37,22 @@ def main():
     setup_styles(doc)
     section = doc.sections[0]
     setup_section(section)
-    add_page_number_header(section)
-    # на титульном листе номер страницы не отображается
-    section.different_first_page_header_footer = True
+    # титульный лист и бланк задания не нумеруются; бланк задания
+    # не входит в общее число страниц, поэтому нумерация не сбивается
 
     ctx = Counters()
 
     # --- фронтальная часть (содержимое реферата подставится в самом конце) ---
     front.build_title_page(doc)
     front.build_task_sheet(doc)
+
+    # --- основная часть: нумерация продолжается от титульного листа (стр. 1),
+    #     поэтому первая страница текста — страница 2 ---
+    section = doc.add_section(WD_SECTION.NEW_PAGE)
+    setup_section(section)
+    add_page_number_header(section)
+    set_page_numbering_start(section, 2)
+
     abstract_p = front.abstract_paragraph(doc)
     front.build_toc(doc)
     front.build_introduction(doc)
@@ -63,7 +72,10 @@ def main():
     abstract_p.clear()
     abstract_p.add_run(text)
 
-    # --- приложения ---
+    # --- приложения (каждое — с колонтитулом «Продолжение приложения X») ---
+    section = doc.add_section(WD_SECTION.NEW_PAGE)
+    setup_section(section)
+    add_continuation_header(section, "Продолжение приложения А")
     back.build_appendices(doc, PROJECT)
 
     doc.save(OUT)

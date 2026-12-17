@@ -41,6 +41,7 @@ namespace PoolSystem.Forms
         private System.Windows.Forms.DateTimePicker dtpDateTo;
         private System.Windows.Forms.Button btnSearch;
         private System.Windows.Forms.Button btnReset;
+        private System.Windows.Forms.Button btnRefresh;
         private System.Windows.Forms.Button btnExport;
         private System.Windows.Forms.Button btnSortDate;
         private System.Windows.Forms.Button btnSortAmount;
@@ -76,6 +77,7 @@ namespace PoolSystem.Forms
             this.dtpDateTo = new System.Windows.Forms.DateTimePicker();
             this.btnSearch = new System.Windows.Forms.Button();
             this.btnReset = new System.Windows.Forms.Button();
+            this.btnRefresh = new System.Windows.Forms.Button();
             this.btnExport = new System.Windows.Forms.Button();
             this.btnSortDate = new System.Windows.Forms.Button();
             this.btnSortAmount = new System.Windows.Forms.Button();
@@ -207,6 +209,7 @@ namespace PoolSystem.Forms
             this.grpSearch.Controls.Add(this.dtpDateTo);
             this.grpSearch.Controls.Add(this.btnSearch);
             this.grpSearch.Controls.Add(this.btnReset);
+            this.grpSearch.Controls.Add(this.btnRefresh);
             this.grpSearch.Controls.Add(this.btnExport);
             this.grpSearch.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.grpSearch.Location = new System.Drawing.Point(492, 10);
@@ -300,6 +303,15 @@ namespace PoolSystem.Forms
             this.btnReset.TabIndex = 8;
             this.btnReset.Text = "Сбросить";
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
+            // 
+            // btnRefresh
+            // 
+            this.btnRefresh.Location = new System.Drawing.Point(16, 152);
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Size = new System.Drawing.Size(110, 34);
+            this.btnRefresh.TabIndex = 30;
+            this.btnRefresh.Text = "Обновить";
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
             // 
             // btnExport
             // 

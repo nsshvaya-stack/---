@@ -28,6 +28,7 @@ namespace PoolSystem.Forms
             FillCategories();
             _visibleClients = new List<Client>(DataManager.Data.Clients);
             RefreshGrid();
+            this.Activated += ModuleForm_Activated;
         }
 
         // ==================== Справочники и отображение ====================
@@ -219,6 +220,48 @@ namespace PoolSystem.Forms
             txtName.Clear();
             cmbCategory.SelectedIndex = 0;
             txtName.Focus();
+        }
+
+        /// <summary>Автоматически обновляет данные при возврате фокуса в окно.</summary>
+        private void ModuleForm_Activated(object sender, EventArgs e)
+        {
+            ReloadData();
+        }
+
+        /// <summary>Кнопка «Обновить»: перечитывает данные и повторяет текущий поиск.</summary>
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            ReloadData();
+            SetStatus("Данные обновлены из файла данных.");
+        }
+
+        /// <summary>
+        /// Перечитывает данные из памяти: повторяет текущие условия поиска
+        /// и обновляет таблицу. Вызывается кнопкой «Обновить» и автоматически
+        /// при активации окна.
+        /// </summary>
+        private void ReloadData()
+        {
+            decimal minDiscountPercent = 0m;
+
+            if (!string.IsNullOrWhiteSpace(txtSearchDiscount.Text))
+            {
+                // при обновлении некорректное значение ошибкой не считается:
+                // фильтр по скидке просто не применяется
+                TryParsePercent(txtSearchDiscount.Text, out minDiscountPercent);
+            }
+
+            string category = cmbSearchCategory.SelectedIndex <= 0
+                ? null
+                : cmbSearchCategory.SelectedItem.ToString();
+
+            _visibleClients = DataQuery.SearchClients(
+                DataManager.Data.Clients,
+                txtSearchName.Text,
+                category,
+                minDiscountPercent / 100m);
+
+            RefreshGrid();
         }
 
         // ==================== Поиск и сортировка ====================

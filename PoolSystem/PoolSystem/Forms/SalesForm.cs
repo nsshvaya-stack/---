@@ -32,6 +32,7 @@ namespace PoolSystem.Forms
 
             // Суммы продаж отображаются зеленым цветом с знаком «+» (визуальный стиль журнала)
             dgvSales.CellFormatting += dgvSales_CellFormatting;
+            this.Activated += ModuleForm_Activated;
         }
 
         /// <summary>
@@ -212,6 +213,62 @@ namespace PoolSystem.Forms
             }
 
             return _visibleSales[index];
+        }
+
+        /// <summary>Автоматически обновляет данные при возврате фокуса в окно.</summary>
+        private void ModuleForm_Activated(object sender, EventArgs e)
+        {
+            ReloadData();
+        }
+
+        /// <summary>Кнопка «Обновить»: перечитывает данные и повторяет текущий поиск.</summary>
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            ReloadData();
+            SetStatus("Данные обновлены из файла данных.");
+        }
+
+        /// <summary>
+        /// Перечитывает данные из памяти: обновляет списки клиентов и услуг,
+        /// повторяет текущий поиск и обновляет журнал продаж. Вызывается
+        /// кнопкой «Обновить» и автоматически при активации окна.
+        /// </summary>
+        private void ReloadData()
+        {
+            string clientName = cmbClient.Text;
+            string serviceName = cmbService.Text;
+
+            FillSelectors();
+
+            // восстанавливаем выбор пользователя, если элемент еще существует
+            foreach (Client client in DataManager.Data.Clients)
+            {
+                if (client.FullName == clientName)
+                {
+                    cmbClient.SelectedItem = client;
+                    break;
+                }
+            }
+            foreach (Service service in DataManager.Data.Services)
+            {
+                if (service.Name == serviceName)
+                {
+                    cmbService.SelectedItem = service;
+                    break;
+                }
+            }
+
+            DateTime? dateFrom = chkUsePeriod.Checked ? dtpDateFrom.Value.Date : (DateTime?)null;
+            DateTime? dateTo = chkUsePeriod.Checked ? dtpDateTo.Value.Date : (DateTime?)null;
+
+            _visibleSales = DataQuery.SearchSales(
+                DataManager.Data.Sales,
+                txtClientPattern.Text,
+                txtServicePattern.Text,
+                dateFrom,
+                dateTo);
+
+            RefreshGrid();
         }
 
         // ==================== Поиск и сортировка ====================
