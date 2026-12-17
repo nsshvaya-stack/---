@@ -26,7 +26,6 @@ namespace PoolSystem.Forms
             InitializeComponent();
             _role = role;
             AuditLogger.CurrentUser = _role;
-            AuditLogger.Log("Вход в систему", "роль: " + _role);
             SetupUIForRole();
             SetupTileHover();
             RefreshFileStatus();
