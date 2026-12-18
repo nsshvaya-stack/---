@@ -219,13 +219,12 @@ def build_sources(doc, ctx):
 # ---------------------------------------------------------------------------
 def build_appendices(doc, root):
     appendix_heading(doc, "А", "Текст программы")
-    body(doc, "Ниже приведен текст программы курсового проекта. Не приводятся "
-              "файлы, автоматически сгенерированные редактором форм Windows Forms "
-              "(Designer.cs — размещение элементов управления на формах): они "
-              "создаются средой Visual Studio и не содержат логики программы. "
-              "Исходный код окна входа, главного окна и окна чека приведён "
-              "полностью; код остальных окон построен по тому же образцу, их "
-              "назначение и состав описаны в пунктах 3.5 и 3.6.", italic=True)
+    body(doc, "Ниже приведен полный текст программы курсового проекта. Не "
+              "приводятся только файлы, автоматически сгенерированные редактором "
+              "форм Windows Forms (Designer.cs — размещение элементов управления "
+              "на формах): они создаются средой Visual Studio и не содержат логики "
+              "программы; состав элементов окон описан в пунктах 3.5 и 3.6.",
+         italic=True)
 
     import os
     order = [
@@ -266,6 +265,22 @@ def build_appendices(doc, root):
          "проверка учётной записи"),
         ("Forms/MainForm.cs", "Forms/MainForm.cs — главное окно: меню навигации, "
          "строка состояния"),
+        ("Forms/ClientsForm.cs", "Forms/ClientsForm.cs — модуль «Клиенты»: "
+         "справочник клиентов, поиск и сортировка"),
+        ("Forms/ServicesForm.cs", "Forms/ServicesForm.cs — модуль «Услуги»: "
+         "справочник услуг, поиск и сортировка"),
+        ("Forms/SalesForm.cs", "Forms/SalesForm.cs — модуль «Продажи»: "
+         "оформление продажи, сторнирование, печать чека"),
+        ("Forms/ExpensesForm.cs", "Forms/ExpensesForm.cs — модуль «Расходы»: "
+         "учёт операционных расходов"),
+        ("Forms/SubscriptionCardsForm.cs", "Forms/SubscriptionCardsForm.cs — "
+         "модуль «Абонементы»: карточки, списание посещений"),
+        ("Forms/ScheduleForm.cs", "Forms/ScheduleForm.cs — модуль "
+         "«Расписание секций»: секции, запись клиентов"),
+        ("Forms/ReportsForm.cs", "Forms/ReportsForm.cs — модуль «Показатели»: "
+         "расчёт экономических показателей за период"),
+        ("Forms/StatisticsForm.cs", "Forms/StatisticsForm.cs — модуль "
+         "«Статистика»: показатели, диаграммы, экспорт"),
         ("Forms/ReceiptForm.cs", "Forms/ReceiptForm.cs — окно чека (печать, сохранение)"),
     ]
     from doc_helpers import code_listing as _cl
