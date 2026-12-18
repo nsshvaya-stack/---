@@ -219,10 +219,13 @@ def build_sources(doc, ctx):
 # ---------------------------------------------------------------------------
 def build_appendices(doc, root):
     appendix_heading(doc, "А", "Текст программы")
-    body(doc, "Ниже приведен текст программы курсового проекта. Файлы, сгенерированные "
-              "редактором форм Windows Forms (элементы управления, размещенные на "
-              "формах), в приложении не приводятся в связи с их автономным характером; "
-              "их структура описана в пункте 3.4.", italic=True)
+    body(doc, "Ниже приведен текст программы курсового проекта. Не приводятся "
+              "файлы, автоматически сгенерированные редактором форм Windows Forms "
+              "(Designer.cs — размещение элементов управления на формах): они "
+              "создаются средой Visual Studio и не содержат логики программы. "
+              "Исходный код окна входа, главного окна и окна чека приведён "
+              "полностью; код остальных окон построен по тому же образцу, их "
+              "назначение и состав описаны в пунктах 3.5 и 3.6.", italic=True)
 
     import os
     order = [
@@ -259,6 +262,10 @@ def build_appendices(doc, root):
         ("Data/AuditLogger.cs", "Data/AuditLogger.cs — журнал действий"),
         ("Analytics/ChartRenderer.cs", "Analytics/ChartRenderer.cs — диаграммы GDI+"),
         ("Analytics/CsvExporter.cs", "Analytics/CsvExporter.cs — выгрузка CSV"),
+        ("Forms/LoginForm.cs", "Forms/LoginForm.cs — окно входа: логин, пароль, "
+         "проверка учётной записи"),
+        ("Forms/MainForm.cs", "Forms/MainForm.cs — главное окно: меню навигации, "
+         "строка состояния"),
         ("Forms/ReceiptForm.cs", "Forms/ReceiptForm.cs — окно чека (печать, сохранение)"),
     ]
     from doc_helpers import code_listing as _cl
@@ -279,8 +286,8 @@ def build_appendices(doc, root):
     setup_section(section)
     add_continuation_header(section, "Продолжение приложения Б")
     appendix_heading(doc, "Б", "Иллюстрации программы")
-    body(doc, "В приложении Б приведены снимки экранов всех окон программы (после "
-              "сборки заменяют заглушки пункта 3.5).", italic=True)
+    body(doc, "В приложении Б приведены снимки экранов всех окон программы (см. "
+              "также рисунки пункта 3.6).", italic=True)
     for caption in (
         "Рисунок П.Б.1 – Окно входа LoginForm",
         "Рисунок П.Б.2 – Главное окно MainForm",
@@ -295,6 +302,6 @@ def build_appendices(doc, root):
         "Рисунок П.Б.11 – Окно чека ReceiptForm",
     ):
         from doc_helpers import screenshot_placeholder
-        screenshot_placeholder(doc, "см. рисунок соответствующего окна в пункте 3.5")
+        screenshot_placeholder(doc, "см. рисунок соответствующего окна в пункте 3.6")
         from doc_helpers import figure_caption
         figure_caption(doc, caption)
